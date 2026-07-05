@@ -54,13 +54,23 @@ Errors are one line on stderr: `error[<code>]: <message> (hint: ...)`.
 ## Gotchas
 
 - **Flat vs full listings.** `search` and `channel` are fast/flat by default:
-  `upload_date` is `-`/`null` and view counts are approximate. Add `--full`
-  (one extra request per result) or run `yta meta` on the URLs you care about.
+  `upload_date` is `-`/`null` and view counts are rounded (~3 significant
+  figures, so the same video can show `125000` here and `125396` in `meta`).
+  Add `--full` (one extra request per result) or run `yta meta` on the URLs
+  you care about. For "what is the newest video?" use `yta channel <url> -n 5
+  --full` — one command, exact dates.
+- **Channel ordering is reliable.** `yta channel` lists uploads strictly
+  newest-first even in flat mode; you can trust position 1 is the latest
+  upload without verifying via `meta`.
 - **Localized titles.** Flat search returns titles auto-translated to the request
   locale (often English). `--full` and `yta meta` return the original title.
 - **Auto-translated transcripts are usually blocked** for anonymous access
   (exit 6). Fetch the original language (just omit `--lang`) and translate the
   text yourself.
+- **Auto captions include non-speech noise.** When the stderr summary says
+  `kind=auto`, expect captioned music/outro lyrics (sometimes in another
+  language) mixed into the transcript tail — don't mistake grep hits there
+  for spoken content.
 - **Guessed @handles can be wrong.** Popular names are often squatted or empty
   (0 videos triggers a stderr note). Find the real channel via
   `yta search "creator name"` → `yta meta <video>` → `channel_url`.
