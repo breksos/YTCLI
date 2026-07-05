@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yta"
+version = "0.1.0"
+description = "YouTube data-fetching CLI built to be operated by AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp>=2025.1.1",
+    "typer>=0.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+yta = "yta.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
