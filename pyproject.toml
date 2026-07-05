@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "yta"
+name = "ytcli"
 version = "0.1.0"
 description = "YouTube data-fetching CLI built to be operated by AI agents"
 readme = "README.md"

@@ -1,6 +1,6 @@
-# YTAgent
+# YTCLI
 
-A YouTube data-fetching CLI built to be operated by AI agents, plus an agent harness that uses it to answer research questions about YouTube content.
+A YouTube data-fetching CLI (`yta`) built to be operated by AI agents. This repo is the CLI only — the agent harness that drives it to answer research questions lives in a separate project.
 
 ## The Idea
 
@@ -62,7 +62,7 @@ The primary user of this CLI is an LLM, which dictates the design:
 - **Disk cache.** Keyed by video ID under `~/.yta/cache/`. Agents re-run commands constantly; caching improves speed and reduces IP-ban risk.
 - **Language handling.** Language-agnostic by default: the transcript command targets the video's original language, with an explicit fallback chain of manual subs → auto-generated subs → auto-translated. `--lang <code>` overrides when a specific or translated track is wanted.
 
-## Part 2 — The Harness
+## Part 2 — The Harness (separate project)
 
 Three ways to build it, in order of increasing cost. Graduate only when the previous level falls short:
 
