@@ -93,3 +93,4 @@ Deliberately deferred from the original brainstorm to keep Phase 1 shippable:
 | CLI framework | Typer | Subcommands, auto-generated `--help`, minimal boilerplate |
 | Fetch engine | yt-dlp | One dependency for transcripts, search, metadata, comments |
 | Cache | Flat files under `~/.yta/cache/` | Simple, inspectable, keyed by video ID |
+| Env & packaging | uv | Locked deps (`uv.lock`), fast sync, `uv run yta ...` |

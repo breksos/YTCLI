@@ -13,11 +13,11 @@ dependencies = [
     "typer>=0.15",
 ]
 
-[project.optional-dependencies]
-dev = ["pytest>=8"]
-
 [project.scripts]
 yta = "yta.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

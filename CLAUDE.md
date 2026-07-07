@@ -6,13 +6,15 @@ listings as grep-able plain text or JSON. It is the "hands" of this project; you
 
 ## Setup
 
-The CLI lives in this repo (`src/yta/`) and is installed in the local venv:
+The CLI lives in this repo (`src/yta/`); the environment is managed by uv:
 
 ```
-.venv\Scripts\yta.exe <command> ...        # Windows
+uv run yta <command> ...                   # preferred; syncs env automatically
+.venv\Scripts\yta.exe <command> ...        # direct call also works (Windows)
 ```
 
-If not installed yet: `python -m venv .venv && .venv/Scripts/pip install -e .`
+If the env doesn't exist yet: `uv sync` (installs deps + the CLI from uv.lock).
+Run tests with `uv run pytest`.
 
 ## Commands
 
